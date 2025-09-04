@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>S.H. Solutions - AI-Powered SEO Content Generator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header__brand">
+                <div class="brand-logo">
+                    <span class="brand-initials">SH</span>
+                </div>
+                <div class="brand-text">
+                    <h1 class="brand-name">S.H. Solutions</h1>
+                    <p class="brand-tagline">Intelligent SEO Solutions for Modern E-commerce</p>
+                </div>
+            </div>
+            <nav class="header__nav">
+                <button class="nav-btn" data-tab="generator">Generator</button>
+                <button class="nav-btn" data-tab="history">History</button>
+                <button class="nav-btn" data-tab="settings">Settings</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+            <!-- Generator Tab -->
+            <div id="generator-tab" class="tab-content active">
+                <div class="main__grid">
+                    <!-- Input Form Section -->
+                    <section class="form-section">
+                        <div class="card">
+                            <div class="card__header">
+                                <h2>Product Information</h2>
+                                <p>Fill in your product details for AI-powered SEO content generation</p>
+                                <div class="ai-status">
+                                    <div class="status-indicator"></div>
+                                    <span>Perplexity AI Ready</span>
+                                </div>
+                            </div>
+                            <div class="card__body">
+                                <form id="productForm" class="product-form">
+                                    <div class="form-group">
+                                        <label for="productName" class="form-label">Product Name *</label>
+                                        <input type="text" id="productName" class="form-control" placeholder="Enter your product name..." required>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="productCategory" class="form-label">Product Category</label>
+                                        <select id="productCategory" class="form-control">
+                                            <option value="Electronics & Gadgets">Electronics & Gadgets</option>
+                                            <option value="Fashion & Apparel">Fashion & Apparel</option>
+                                            <option value="Home & Garden">Home & Garden</option>
+                                            <option value="Health & Beauty">Health & Beauty</option>
+                                            <option value="Sports & Outdoors">Sports & Outdoors</option>
+                                            <option value="Books & Media">Books & Media</option>
+                                            <option value="Toys & Games">Toys & Games</option>
+                                            <option value="Automotive">Automotive</option>
+                                            <option value="Food & Beverages">Food & Beverages</option>
+                                            <option value="Office Supplies">Office Supplies</option>
+                                            <option value="Jewelry & Accessories">Jewelry & Accessories</option>
+                                            <option value="Pet Supplies">Pet Supplies</option>
+                                            <option value="Tools & Hardware">Tools & Hardware</option>
+                                            <option value="Baby & Kids">Baby & Kids</option>
+                                            <option value="Travel & Luggage">Travel & Luggage</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="keyFeatures" class="form-label">Key Features</label>
+                                        <textarea id="keyFeatures" class="form-control" rows="3" placeholder="List key product features (comma-separated)..."></textarea>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="targetAudience" class="form-label">Target Audience</label>
+                                        <input type="text" id="targetAudience" class="form-control" placeholder="e.g., professionals, students, fitness enthusiasts...">
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="priceRange" class="form-label">Price Range</label>
+                                        <select id="priceRange" class="form-control">
+                                            <option value="Under $25">Under $25</option>
+                                            <option value="$25 - $50">$25 - $50</option>
+                                            <option value="$50 - $100">$50 - $100</option>
+                                            <option value="$100 - $250">$100 - $250</option>
+                                            <option value="$250 - $500">$250 - $500</option>
+                                            <option value="$500 - $1000">$500 - $1000</option>
+                                            <option value="Over $1000">Over $1000</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="brandName" class="form-label">Brand Name (Optional)</label>
+                                        <input type="text" id="brandName" class="form-control" placeholder="Enter brand name...">
+                                    </div>
+
+                                    <button type="submit" class="btn btn--primary btn--full-width" id="generateBtn">
+                                        <span class="btn__text">Generate with AI</span>
+                                        <div class="btn__spinner hidden">
+                                            <div class="spinner"></div>
+                                        </div>
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Results Section -->
+                    <section class="results-section hidden" id="resultsSection">
+                        <div class="card">
+                            <div class="card__header">
+                                <h2>AI-Generated SEO Content</h2>
+                                <div class="results-meta">
+                                    <span class="generated-time"></span>
+                                    <div class="results-actions-header">
+                                        <button class="btn btn--sm btn--outline" id="exportBtn">Export</button>
+                                        <button class="btn btn--sm btn--primary" id="regenerateBtn">Regenerate</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card__body">
+                                <!-- Tab Navigation -->
+                                <div class="results-tabs">
+                                    <button class="tab-btn active" data-tab="titles">Titles</button>
+                                    <button class="tab-btn" data-tab="descriptions">Descriptions</button>
+                                    <button class="tab-btn" data-tab="keywords">Keywords</button>
+                                    <button class="tab-btn" data-tab="analysis">Analysis</button>
+                                </div>
+
+                                <!-- Tab Content -->
+                                <div class="tab-content-container">
+                                    <!-- Titles Tab -->
+                                    <div id="titles-tab" class="tab-pane active">
+                                        <div class="tab-header">
+                                            <h3>SEO-Optimized Titles</h3>
+                                            <button class="btn btn--sm btn--secondary copy-all-btn" data-target="titles">Copy All</button>
+                                        </div>
+                                        <div id="titlesContent" class="results-content"></div>
+                                    </div>
+
+                                    <!-- Descriptions Tab -->
+                                    <div id="descriptions-tab" class="tab-pane">
+                                        <div class="tab-header">
+                                            <h3>Product Descriptions</h3>
+                                            <button class="btn btn--sm btn--secondary copy-all-btn" data-target="descriptions">Copy All</button>
+                                        </div>
+                                        <div id="descriptionsContent" class="results-content"></div>
+                                    </div>
+
+                                    <!-- Keywords Tab -->
+                                    <div id="keywords-tab" class="tab-pane">
+                                        <div class="tab-header">
+                                            <h3>Targeted Keywords</h3>
+                                            <button class="btn btn--sm btn--secondary copy-all-btn" data-target="keywords">Copy All</button>
+                                        </div>
+                                        <div id="keywordsContent" class="results-content"></div>
+                                    </div>
+
+                                    <!-- Analysis Tab -->
+                                    <div id="analysis-tab" class="tab-pane">
+                                        <div class="tab-header">
+                                            <h3>AI-Powered Analysis</h3>
+                                        </div>
+                                        <div id="analysisContent" class="results-content"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+
+            <!-- History Tab -->
+            <div id="history-tab" class="tab-content">
+                <div class="card">
+                    <div class="card__header">
+                        <h2>Generation History</h2>
+                        <p>View and manage your previous content generations</p>
+                    </div>
+                    <div class="card__body">
+                        <div id="historyContent" class="history-content">
+                            <div class="empty-state">
+                                <p>No generation history yet. Start by creating your first SEO content!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings Tab -->
+            <div id="settings-tab" class="tab-content">
+                <div class="settings-grid">
+                    <div class="card">
+                        <div class="card__header">
+                            <h3>Perplexity AI Configuration</h3>
+                        </div>
+                        <div class="card__body">
+                            <div class="form-group">
+                                <label for="apiKey" class="form-label">API Key</label>
+                                <input type="password" id="apiKey" class="form-control" placeholder="Enter your Perplexity API key...">
+                                <small class="form-help">Your API key is stored locally and never transmitted.</small>
+                            </div>
+                            <div class="api-status">
+                                <div class="status-indicator connected"></div>
+                                <span>Connected to Perplexity AI</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card__header">
+                            <h3>Content Preferences</h3>
+                        </div>
+                        <div class="card__body">
+                            <div class="form-group">
+                                <label for="contentTone" class="form-label">Content Tone</label>
+                                <select id="contentTone" class="form-control">
+                                    <option value="professional">Professional</option>
+                                    <option value="friendly">Friendly</option>
+                                    <option value="casual">Casual</option>
+                                    <option value="formal">Formal</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="contentLength" class="form-label">Preferred Length</label>
+                                <select id="contentLength" class="form-control">
+                                    <option value="short">Short & Concise</option>
+                                    <option value="medium" selected>Medium Length</option>
+                                    <option value="long">Detailed & Long</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card__header">
+                            <h3>Usage Statistics</h3>
+                        </div>
+                        <div class="card__body">
+                            <div class="stats-grid">
+                                <div class="stat-item">
+                                    <span class="stat-value" id="totalGenerations">0</span>
+                                    <span class="stat-label">Total Generations</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-value" id="avgSeoScore">--</span>
+                                    <span class="stat-label">Avg SEO Score</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-value" id="topCategory">--</span>
+                                    <span class="stat-label">Top Category</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <span class="brand-initials">SH</span>
+                    <div>
+                        <strong>S.H. Solutions</strong>
+                        <p>Intelligent SEO Solutions for Modern E-commerce</p>
+                    </div>
+                </div>
+                <div class="footer-credits">
+                    <p>Developed with ❤️ by <strong>Mohd Raza Khan</strong></p>
+                    <p>&copy; 2025 S.H. Solutions. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay hidden">
+        <div class="loading-content">
+            <div class="ai-loader">
+                <div class="loader-circle"></div>
+                <div class="loader-pulse"></div>
+            </div>
+            <h3>Connecting to Perplexity AI</h3>
+            <p id="loadingStatus">Initializing AI analysis...</p>
+            <div class="loading-steps">
+                <div class="step" id="step1">Analyzing market trends</div>
+                <div class="step" id="step2">Researching competitors</div>
+                <div class="step" id="step3">Optimizing for SEO</div>
+                <div class="step" id="step4">Generating content</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Message -->
+    <div id="successMessage" class="success-message hidden">
+        <div class="success-content">
+            <span class="success-text">Content copied to clipboard!</span>
+        </div>
+    </div>
+
+    <!-- Export Modal -->
+    <div id="exportModal" class="modal hidden">
+        <div class="modal-backdrop"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Export Content</h3>
+                <button class="modal-close" id="closeExportModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Choose your export format:</p>
+                <div class="export-options">
+                    <button class="btn btn--outline export-option" data-format="json">JSON</button>
+                    <button class="btn btn--outline export-option" data-format="csv">CSV</button>
+                    <button class="btn btn--outline export-option" data-format="text">Text</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
